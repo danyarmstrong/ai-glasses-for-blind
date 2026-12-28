@@ -1,0 +1,38 @@
+# Relative paths are resolved from the folder containing this file.
+input_folder: input
+output_folder: output
+
+# Maximum number of entries reported per image, nearest first.
+# Combined repeats such as "two people" count as one entry.
+max_objects: 5
+
+# Detections below this confidence are ignored (0.0 - 1.0).
+confidence_threshold: 0.4
+
+# Model weights, downloaded automatically when first needed.
+model: yolo26n.pt
+
+# ncnn: fast on Raspberry Pi 5, needs "python export_models.py" once.
+# pytorch: the original models, for comparison on a PC.
+model_format: ncnn
+
+# Model input size. Images are scaled and padded to fit, never stretched.
+image_size: 640
+
+# Distance estimation model. Set to "" to turn distances off.
+depth_model: yolo26n-depth.pt
+
+# Depth model input size (640 is lighter; 768 is what it was trained at).
+depth_image_size: 640
+
+# Correction for your camera: real distance / reported distance.
+# Example: an object at 2 m reported as 2.5 m needs 0.8.
+distance_scale: 1.0
+
+# Processor threads used by the models. Raspberry Pi 5 has 4 cores.
+# On a computer busy with other programs a lower number can be faster.
+cpu_threads: 4
+
+# short: "Chair, bottom left, 2 meters."
+# full:  "A chair in the left bottom about 2 meters distance."
+wording: short

@@ -1,0 +1,3 @@
+opencv-python-headless
+pyyaml
+gpiozero  # button; on the Pi it also needs python3-lgpio from apt

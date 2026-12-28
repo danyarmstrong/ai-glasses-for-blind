@@ -1,0 +1,15 @@
+# Relative paths are resolved from the folder containing this file.
+input_folder: input
+output_folder: output
+
+# Piper voice. The .onnx.json file must be next to it. See README.md for others.
+voice: voices/en_US-ljspeech-medium.onnx
+
+# Speaking speed: 1.0 is normal, 1.5 is 1.5 times as fast.
+speed: 1.0
+
+# Loudness from 0.0 to 1.0.
+volume: 1.0
+
+# Processor threads. Raspberry Pi 5 has 4 cores.
+cpu_threads: 4

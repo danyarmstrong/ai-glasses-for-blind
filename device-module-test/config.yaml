@@ -1,0 +1,30 @@
+# Relative paths are resolved from the folder containing this file.
+# Every part can be switched separately, e.g. a real camera with a simulated button.
+
+# simulated: photos from simulated_camera_folder, one after another
+# usb: the USB camera
+camera: simulated
+# simulated: press Enter on the keyboard
+# gpio: the push button on the Raspberry Pi
+button: simulated
+# simulated: only print which sound would be played
+# system: the default sound output, such as a paired Bluetooth speaker
+speaker: simulated
+
+simulated_camera_folder: simulated_camera
+
+# USB camera: 0 is the first camera. 3264x2448 is 8 MP.
+usb_camera_device: 0
+usb_camera_width: 3264
+usb_camera_height: 2448
+
+# Button between this GPIO number and ground. GPIO 17 is physical pin 11.
+button_gpio: 17
+
+# Captures are saved as image_size x image_size. The whole picture is kept and
+# the rest is filled with gray, nothing is stretched or cut off.
+capture_folder: captures
+image_size: 640
+
+sound_ok: sounds/ok.wav
+sound_error: sounds/error.wav

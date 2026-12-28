@@ -1,0 +1,6 @@
+ultralytics>=8.4
+pillow
+pyyaml
+pillow-heif  # otherwise ultralytics installs it mid-run when it meets an unreadable image
+ncnn
+pnnx  # only used by export_models.py

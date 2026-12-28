@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI glasses wiring diagram</title>
+<meta name="claude:search" content="Hardware wiring diagram for the AI glasses prototype: photos of a Raspberry Pi 5, push button, USB camera, Bluetooth speaker and power bank with the wires drawn between them, close-ups of every connection, a parts list and checks before switching on.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17090e);--ink:light-dark(#1c1115,#f7ecef);--soft:light-dark(#fbe9ee,#2c131b);--line:light-dark(#dcc3ca,#573440);--key:light-dark(#b3123f,#ff8fab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"DejaVu Sans",sans-serif;overflow-x:clip}
+header{background:#b3123f;color:#fff;padding:36px 0 120px}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:600}
+h2{font-size:28px;line-height:1.15;margin:56px 0 8px;font-weight:600}
+h3{font-size:20px;line-height:1.25;margin:14px 0 4px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.main{margin:-96px 0 0}
+.plate{background:#fff;border-radius:10px;border:1px solid var(--line);overflow-x:auto}
+svg{display:block;width:100%;height:auto}.main svg{min-width:860px}
+figure{margin:0}figcaption{font-size:15px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px;margin-top:20px}
+.grid .plate{overflow:hidden}
+table{border-collapse:collapse;width:100%;margin-top:12px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+.warn{background:var(--soft);padding:24px 0;margin-top:56px}.warn h2{margin-top:0}
+li{margin:6px 0;max-width:72ch}a{color:var(--key)}
+footer{font-size:14px;padding:40px 0 60px}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}th,td{font-size:14px;padding-right:8px}}
+</style></head><body>
+<header><div class="w"><h1>AI glasses wiring diagram</h1>
+<p>Only the push button needs wiring: two wires to the Raspberry Pi 5. The camera and battery plug in, and the speaker connects by Bluetooth.</p></div></header>
+<main class="w">
+<figure class="main"><div class="plate" tabindex="0" role="group" aria-label="Wiring diagram, scrolls sideways on small screens">
+<svg id="diagram" viewBox="0 0 1500 975" role="img" aria-label="Push button to pin 11 and pin 9 of the Raspberry Pi 5, USB camera to the black USB 2.0 port, power bank to USB-C, speaker by Bluetooth" font-family='Barlow,"DejaVu Sans",sans-serif' font-size="21" fill="#1c1115">
+<rect width="1500" height="975" fill="#fff"/>
+<image href="images/pi5.jpg" x="460" y="290" width="936" height="594"/>
+<image href="images/button.jpg" x="50" y="40" width="300" height="200"/>
+<image href="images/camera.jpg" x="980" y="40" width="270" height="180"/>
+<image href="images/speaker.jpg" x="50" y="400" width="300" height="88"/>
+<image href="images/battery.jpg" x="50" y="640" width="300" height="204"/>
+
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <g stroke="#fff" stroke-width="13"><path d="M664.5 339V267Q664.5 255 652 255H150Q134 255 134 239V180"/><path d="M690.8 339V172Q690.8 160 679 160H266"/><path d="M1250 130H1428Q1440 130 1440 142V352Q1440 364 1428 364H1385"/><path d="M350 745H408Q420 745 420 757V913Q420 925 432 925H570Q582 925 582 913V880"/></g>
+ <path stroke="#111" stroke-width="7" d="M664.5 339V267Q664.5 255 652 255H150Q134 255 134 239V180"/>
+ <path stroke="#f26a00" stroke-width="7" d="M690.8 339V172Q690.8 160 679 160H266"/>
+ <path stroke="#1f5fd0" stroke-width="9" d="M1250 130H1428Q1440 130 1440 142V352Q1440 364 1428 364H1400"/>
+ <path stroke="#c8102e" stroke-width="9" d="M350 745H408Q420 745 420 757V913Q420 925 432 925H570Q582 925 582 913V898"/>
+ <path stroke="#7a3fc0" stroke-width="5" stroke-dasharray="4 13" d="M358 442H590"/>
+</g>
+<rect x="1372" y="350" width="34" height="28" rx="4" fill="#1f5fd0"/><rect x="566" y="872" width="32" height="30" rx="4" fill="#c8102e"/>
+<g fill="none" stroke-width="4"><circle cx="664.5" cy="339" r="9" stroke="#fff"/><circle cx="690.8" cy="339" r="9" stroke="#f26a00"/><circle cx="134" cy="180" r="9" stroke="#111"/><circle cx="266" cy="160" r="9" stroke="#f26a00"/><circle cx="603" cy="440" r="13" stroke="#7a3fc0"/>
+<rect x="727" y="556" width="174" height="170" rx="6" stroke="#0a7d8c" stroke-dasharray="10 7"/><circle cx="1159" cy="351" r="24" stroke="#0a7d8c" stroke-dasharray="10 7"/></g>
+
+<g font-weight="600" font-size="25"><text x="372" y="72">Push button</text><text x="962" y="72" text-anchor="end">8 MP USB camera</text><text x="50" y="386">Bluetooth speaker</text><text x="50" y="626">Power bank</text><text x="1396" y="925" text-anchor="end">Raspberry Pi 5, 4 GB</text></g>
+<text x="372" y="99">within easy reach</text><text x="962" y="99" text-anchor="end">on the glasses</text>
+<text x="1396" y="952" text-anchor="end">in a belt or pocket case</text>
+<text x="50" y="872">USB-C, 5 V and up to 5 A</text>
+<text x="372" y="148" fill="#a84700">Wire 1 to pin 11 (GPIO 17)</text><text x="372" y="243">Wire 2 to pin 9 (ground)</text>
+<text x="1428" y="118" text-anchor="end" fill="#1f5fd0">USB cable</text><text x="1240" y="270" fill="#1f5fd0">Black USB 2.0 port</text>
+<text x="50" y="516" fill="#6a2fb0">No wire: paired by Bluetooth</text>
+<text x="50" y="961" font-size="13" fill="#555">Photos: S. Dwivedi, oomlout, S. Viinamäki (CC BY-SA); Pmwiki1, Beats (CC0)</text>
+<text x="606" y="950" fill="#b00d28">USB-C power</text>
+<g><rect x="752" y="736" width="330" height="62" rx="6" fill="#fff"/><text x="766" y="761" fill="#086673">Active Cooler goes on top here,</text><text x="766" y="787" fill="#086673">its plug into the FAN socket</text></g>
+</svg></div>
+<figcaption>Photos of real parts; the wires are drawn on top. Your camera, speaker and power bank may look different.</figcaption></figure>
+
+<h2>Close-ups of each connection</h2>
+<div class="grid">
+<figure><div class="plate"><svg viewBox="0 0 1200 760" role="img" aria-label="Pins 1 to 16 with pin 9 and pin 11 marked" font-family='Barlow,"DejaVu Sans",sans-serif' font-weight="600" font-size="38" text-anchor="middle">
+<rect width="1200" height="760" fill="#fff"/><image href="images/pins.jpg" x="0" y="100" width="1200" height="480"/>
+<g fill="none" stroke-linecap="round" stroke-width="22"><path stroke="#fff" stroke-width="34" d="M737 373V640M883 373V640"/><path stroke="#111" d="M737 373V640"/><path stroke="#f26a00" d="M883 373V640"/></g>
+<g id="pins"></g>
+<text x="722" y="700" text-anchor="end" fill="#111">Pin 9: ground</text><text x="868" y="745" text-anchor="start" fill="#a84700">Pin 11: GPIO 17</text>
+<path d="M883 640V705" stroke="#f26a00" stroke-width="22"/></svg></div>
+<h3>Button wires on the Pi</h3><p>Hold the board so that the pins are at the top and the USB ports on the right. Pin 1 is at the lower left, beside the small white triangle. Count along the lower row: 1, 3, 5, 7, <b>9</b>, <b>11</b>.</p></figure>
+
+<figure><div class="plate"><svg viewBox="0 0 960 608" role="img" aria-label="Wires on two diagonally opposite legs of the push button" font-family='Barlow,"DejaVu Sans",sans-serif' font-weight="600" font-size="30">
+<rect width="960" height="608" fill="#fff"/><image href="images/button.jpg" x="0" y="0" width="960" height="640"/>
+<g fill="none" stroke-linecap="round" stroke-width="16"><path stroke="#111" d="M268 448Q235 540 60 540"/><path stroke="#f26a00" d="M690 385Q735 500 900 500"/></g>
+<circle cx="268" cy="448" r="22" fill="none" stroke="#111" stroke-width="6"/><circle cx="690" cy="385" r="22" fill="none" stroke="#f26a00" stroke-width="6"/>
+<text x="60" y="590">To pin 9 (ground)</text><text x="900" y="555" text-anchor="end" fill="#a84700">To pin 11 (GPIO 17)</text></svg></div>
+<h3>Button wires on the button</h3><p>This type has four legs that are joined in pairs inside. Use two legs that are diagonally opposite, which always works. A button with only two contacts can be wired either way round.</p></figure>
+
+<figure><div class="plate"><svg viewBox="0 0 1200 800" role="img" aria-label="Camera plug in the black USB 2.0 port" font-family='Barlow,"DejaVu Sans",sans-serif' font-weight="600" font-size="38">
+<rect width="1200" height="800" fill="#fff"/><image href="images/usb-ports.jpg" x="0" y="0" width="738" height="800"/>
+<path d="M880 215H1180" stroke="#1f5fd0" stroke-width="24"/><rect x="700" y="165" width="190" height="100" rx="12" fill="#1f5fd0"/>
+<text x="770" y="330" fill="#1f5fd0">Camera: USB 2.0</text><text x="770" y="374" fill="#1f5fd0">(black inside)</text><text x="770" y="690" fill="#444">USB 3.0 (blue inside)</text><text x="770" y="734" fill="#444">leave free</text></svg></div>
+<h3>Camera</h3><p>Use one of the two black ports next to the pins. USB 3.0 devices can disturb Bluetooth, which the speaker needs.</p></figure>
+
+<figure><div class="plate"><svg viewBox="0 0 1200 800" role="img" aria-label="Power cable in the USB-C port" font-family='Barlow,"DejaVu Sans",sans-serif' font-weight="600" font-size="38">
+<rect width="1200" height="800" fill="#fff"/><image href="images/usb-c.jpg" x="0" y="0" width="1200" height="600"/>
+<path d="M518 640V800" stroke="#c8102e" stroke-width="30"/><rect x="410" y="552" width="216" height="120" rx="16" fill="#c8102e"/><text x="660" y="690" fill="#b00d28">Power bank: USB-C</text><text x="660" y="736" fill="#444">next to "PWR" and "J1"</text></svg></div>
+<h3>Power</h3><p>Plug this in last. The small sockets beside it are for a clock battery and a screen, not for power.</p></figure>
+</div>
+
+<h2>Parts</h2>
+<table><thead><tr><th>Part</th><th>What to look for</th></tr></thead><tbody>
+<tr><td>Raspberry Pi 5, 4 GB</td><td>With the official Active Cooler</td></tr>
+<tr><td>microSD card, 32 GB or more</td><td>Holds the system and the program; the slot is under the board</td></tr>
+<tr><td>8 MP USB camera</td><td>"UVC" and "3264x2448 MJPG" in the description. The one pictured is a 1080p example</td></tr>
+<tr><td>Push button</td><td>Closes only while pressed ("momentary, normally open")</td></tr>
+<tr><td>2 jumper wires</td><td>Female plug on the Pi side, soldered to the button on the other</td></tr>
+<tr><td>Bluetooth speaker</td><td>Small, with an automatic switch-off you can disable</td></tr>
+<tr><td>Power bank</td><td>USB-C output with 5 V at 5 A. Many give only 3 A: the Pi then limits all USB devices together to 0.6 A</td></tr>
+</tbody></table>
+</main>
+<section class="warn"><div class="w"><h2>Before you switch on</h2><ol>
+<li>Connect everything with the power unplugged.</li>
+<li>Count the pins again. Pins 2 and 4 carry 5 V: a button wire there can destroy the Pi.</li>
+<li>Check that no bare wire touches another pin or the board.</li>
+<li>Fit the cooler, then the camera, then the power cable.</li>
+<li>Pair the speaker and switch the program to the real parts, one at a time, as described in <code>device-module-test/README.md</code>.</li></ol>
+<p>This wiring has not been tested on a real board yet.</p></div></section>
+<footer class="w"><p>Photos, cropped and with drawings added: <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi5_8GB_Top_View_(1).jpg">Raspberry Pi 5</a> (8 GB version, same layout) by Suyash Dwivedi, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:BUTA-06-X-STAN-01.jpg">Push button</a> by oomlout, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Portable_power_bank.jpg">Power bank</a> by Santeri Viinamäki, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Webcam_01.jpg">Camera</a> by Pmwiki1, CC0. <a href="https://commons.wikimedia.org/wiki/File:Beats_By_Dr._Dre_Pill_Portable_Bluetooth_Speaker_Black_N2.jpg">Speaker</a> by Beats, CC0. The diagrams are shared under CC BY-SA 4.0.</p></footer>
+<script>{
+const x=[160,304,449,593,737,883,1027,1173];
+document.getElementById('pins').innerHTML=x.map((v,i)=>{
+ const odd=2*i+1,even=2*i+2,use=odd===9||odd===11,volt=even===2||even===4;
+ return `<text x="${v}" y="82" fill="${volt?'#b00d28':'#555'}">${even}</text>`+(use?`<circle cx="${v}" cy="373" r="30" fill="${odd===9?'#111':'#f26a00'}" stroke="#fff" stroke-width="5"/><text x="${v}" y="386" fill="${odd===9?'#fff':'#111'}">${odd}</text>`:`<text x="${v}" y="455" fill="#fff">${odd}</text>`)}).join('')+'<text x="232" y="36" fill="#b00d28" font-size="32">5 V: never use for the button</text>';
+}</script></body></html>

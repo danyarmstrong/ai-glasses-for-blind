@@ -1,0 +1,8 @@
+# Relative paths are resolved from the folder containing this file.
+# Each module keeps its own settings in its own file:
+detection_config: ../yolo-module-test/config.yaml   # objects, distances, wording
+device_config: ../device-module-test/config.yaml    # camera, button, speaker
+speech_config: ../tts-module-test/config.yaml       # voice, speed, volume
+
+# Every button press saves a picture, a text file and a speech file here.
+results_folder: results
