@@ -1,0 +1,5 @@
+ncnn
+numpy
+opencv-python-headless
+pillow
+pyyaml
