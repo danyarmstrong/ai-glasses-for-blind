@@ -22,7 +22,7 @@ Pictures are saved in `captures/`. The simulated camera uses the photos in
 |---|---|
 | Raspberry Pi 5, 4 GB | with active cooler |
 | Power, 5 V 5 A USB-C | with 3 A the Pi limits all USB devices together to 0.6 A instead of 1.6 A |
-| 8 MP USB camera | must be "UVC" (works without a driver) and offer 3264x2448 MJPG |
+| 1 MP USB endoscope camera | must be "UVC" (works without a driver), offer 1280x720 MJPG and be sharp from 30 cm to far away; many endoscope cameras are only sharp up to about 5 cm |
 | Bluetooth speaker | the Pi 5 has Bluetooth built in |
 | Push button | normally open, 2 wires |
 

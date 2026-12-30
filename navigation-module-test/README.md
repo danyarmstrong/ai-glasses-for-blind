@@ -85,4 +85,5 @@ obstacles orange. Existing results for the same image are overwritten.
 | `stairs_down_metro.jpg` | [Jules Verne Times Two](https://commons.wikimedia.org/wiki/File:Jules_and_Gabriel_walking_down_the_Metro_station_Avenida_stairs,_Avenida_da_Liberdade,_Lisbon,_Portugal_julesvernex2.jpg) | CC BY-SA 4.0 |
 | `stairs_down_street.jpg` | [Martin Addison](https://commons.wikimedia.org/wiki/File:Stairs_down_to_Netherlands_Road_-_geograph.org.uk_-_1728794.jpg) | CC BY-SA 2.0 |
 
-Reduced in size by Wikimedia Commons. The other images are copies from `yolo-module-test`.
+Reduced in size by Wikimedia Commons. The other images are copies from
+`yolo-module-test`, see the credits in its README.

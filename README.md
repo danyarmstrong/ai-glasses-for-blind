@@ -132,11 +132,16 @@ Every module runs on its own, so you can test or improve one part without the ot
   you today? [Tell us](../../issues).
 - 🛠️ **You build things?** The most valuable help right now: reliable detection of stairs and
   curbs, measurements on a Raspberry Pi 5, and a small camera that is sharp from 30 cm on.
+  [Write to us](mailto:dany.armstrong90@gmail.com) first, because the code is not open source.
 - 🤝 **You invest in or work with assistive technology?** The software runs. What is missing is
   the hardware, a trial with blind participants and a partner for the way to a product.
-  [Open an issue](../../issues) and we will get in touch.
+  Write to **[dany.armstrong90@gmail.com](mailto:dany.armstrong90@gmail.com)**.
 
 ## Licenses and credits
+
+**Copyright © 2026 web3-master. All rights reserved.** You are welcome to read the code here.
+To use, change or share it, [ask for permission](mailto:dany.armstrong90@gmail.com) first. Details and
+exceptions are in [LICENSE](LICENSE).
 
 The AI parts have their own licenses, among them YOLO by
 [Ultralytics](https://www.ultralytics.com/license) (AGPL-3.0 or a commercial license) and

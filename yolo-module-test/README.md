@@ -71,3 +71,23 @@ Existing results for the same image are overwritten.
 - The model knows only the 80 COCO classes. Doors, stairs, curbs and poles are not
   among them.
 - This is a capability test, not a safety or navigation aid.
+
+## Photos
+
+From Wikimedia Commons, reduced in size; `stop_sign.jpg` and `street_bus.jpg` are also
+cropped. `navigation-module-test` and `device-module-test` contain copies of some of them.
+
+| Image | By | License |
+|---|---|---|
+| `bathroom.jpg` | [Wolfmann](https://commons.wikimedia.org/wiki/File:Hotel_room_toilet_%28bathroom%29_with_hand_wash_sink,_mirror,_waste_bin,_toilet,_etc.,_in_Bergen,_Norway_2018-03-16_A._Also_wall_and_floor_tiles.jpg) | CC BY-SA 4.0 |
+| `bedroom.jpg` | [Oolibka](https://commons.wikimedia.org/wiki/File:Bed,_bedroom,_interior_design,_furniture.jpg) | CC BY 4.0 |
+| `cats_on_sofa.jpg` | [Eesco9141](https://commons.wikimedia.org/wiki/File:2_Cats_on_a_Couch.jpg) | CC BY-SA 4.0 |
+| `kitchen.jpg` | [Infrogmation of New Orleans](https://commons.wikimedia.org/wiki/File:New_Orleans_Fern_St_Kitchen_2.jpg) | CC BY-SA 4.0 |
+| `living_room.jpg` | [Kotivalo](https://commons.wikimedia.org/wiki/File:Living_room_with_1960s_objects.jpg) | CC BY-SA 4.0 |
+| `office_desk.jpg` | [Kristin Bradley (USAG Hohenfels)](https://commons.wikimedia.org/wiki/File:US_Army_51408_Luis_Pagan-Arroyo,_duty_officer_at_the_U.S._Army_Garrison_Hohenfels_Installation_Operations_Center,_might_look_like_your_average_office_worker,_but_he_and_his_four_colleagues_are_the_garrison%27s_behind.jpg) | Public domain |
+| `riverside_dim.jpg` | [AnkitAnand073](https://commons.wikimedia.org/wiki/File:The_Evening_View_from_Ghandhi_Ghat_Patna_01.jpg) | CC BY-SA 4.0 |
+| `sidewalk_people.jpg` | [LR.127](https://commons.wikimedia.org/wiki/File:Walking_through_steam_in_New_York_City_-_Oct_2024.jpg) | CC BY 4.0 |
+| `stop_sign.jpg` | [Michael Rivera](https://commons.wikimedia.org/wiki/File:Jackson_Rd_wb_Wallace_Rd_intersection_solar_stop_sign_dashcam.jpg) | CC0 |
+| `street_bicycle.jpg` | [Wilfredo Rodríguez (Wilfredor)](https://commons.wikimedia.org/wiki/File:Bicycle_parked_on_a_sidewalk,_Quebec_City.jpg) | CC0 |
+| `street_bus.jpg` | [Acabashi](https://commons.wikimedia.org/wiki/File:Bus_RT3871_Epping-Ongar-Railway_North_Weald_Station_Essex_England.jpg) | CC BY-SA 4.0 |
+| `street_motorcycles.jpg` | [Alexkom000](https://commons.wikimedia.org/wiki/File:2024-11-03_Hanoi%27s_Old_Quarter_6.jpg) | CC BY 4.0 |

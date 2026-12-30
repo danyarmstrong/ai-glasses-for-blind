@@ -49,10 +49,10 @@ image are overwritten.
 
 ## Notes
 
-- Seen in the sample images: `living_room.jpg` was given a green sofa that is not there,
-  and the "don't walk" signal in `sidewalk_people.jpg` was not mentioned.
+- Seen in the sample images: `sidewalk_people.jpg` was described with people wearing masks,
+  but nobody in it wears one.
 - Test a changed `prompt` on all images. Asking for "ahead, left, right" gave more
-  positions, but turned the two cats into a person.
+  positions, but in an earlier test with other photos it turned two cats into a person.
 - "Reading image" is everything before the first word and grows with `image_size`.
   "Writing text" grows with the length of the description. Loading the model is not
   included. PC times (`x86_64`) do not predict Pi times (`aarch64`).

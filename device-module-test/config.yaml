@@ -13,10 +13,10 @@ speaker: simulated
 
 simulated_camera_folder: simulated_camera
 
-# USB camera: 0 is the first camera. 3264x2448 is 8 MP.
+# USB camera: 0 is the first camera. 1280x720 is about 1 MP.
 usb_camera_device: 0
-usb_camera_width: 3264
-usb_camera_height: 2448
+usb_camera_width: 1280
+usb_camera_height: 720
 
 # Button between this GPIO number and ground. GPIO 17 is physical pin 11.
 button_gpio: 17

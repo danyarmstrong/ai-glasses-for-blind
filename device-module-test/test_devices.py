@@ -17,7 +17,7 @@ CONFIG = Path(__file__).with_name("config.yaml")
 
 
 class FakeVideo:
-    """Stands in for cv2.VideoCapture: an 8 MP camera with 4 stored frames."""
+    """Stands in for cv2.VideoCapture: a 1 MP camera with 4 stored frames."""
 
     def __init__(self, works=True):
         self.works, self.frame, self.settings = works, 0, {}
@@ -34,7 +34,7 @@ class FakeVideo:
 
     def read(self):
         self.frame += 1
-        return self.works, np.full((2448, 3264, 3), self.frame, np.uint8)
+        return self.works, np.full((720, 1280, 3), self.frame, np.uint8)
 
     def release(self):
         pass
@@ -42,11 +42,11 @@ class FakeVideo:
 
 class PictureTest(unittest.TestCase):
     def test_square_keeps_whole_picture(self):
-        for height, width in ((2448, 3264), (3264, 2448), (480, 640), (100, 100), (1, 2000)):
+        for height, width in ((720, 1280), (1280, 720), (2448, 3264), (480, 640), (100, 100), (1, 2000)):
             result = main.fit_square(np.full((height, width, 3), 255, np.uint8), 640)
             self.assertEqual(result.shape, (640, 640, 3))
-        result = main.fit_square(np.full((2448, 3264, 3), 255, np.uint8), 640)
-        self.assertEqual((result[:, 320, 0] == 255).sum(), 480)  # 4:3 inside a square
+        result = main.fit_square(np.full((720, 1280, 3), 255, np.uint8), 640)
+        self.assertEqual((result[:, 320, 0] == 255).sum(), 360)  # 16:9 inside a square
         self.assertEqual((result[320, :, 0] == 255).sum(), 640)
 
 
@@ -79,27 +79,27 @@ class HandlePressTest(unittest.TestCase):
 
 
 class UsbCameraTest(unittest.TestCase):
-    def test_asks_for_8mp_and_skips_old_frames(self):
+    def test_asks_for_1mp_and_skips_old_frames(self):
         video = FakeVideo()
         with mock.patch("cv2.VideoCapture", return_value=video):
-            image = devices.UsbCamera(0, 3264, 2448).capture()
-        self.assertEqual(image.shape, (2448, 3264, 3))
+            image = devices.UsbCamera(0, 1280, 720).capture()
+        self.assertEqual(image.shape, (720, 1280, 3))
         self.assertGreater(image[0, 0, 0], 4)
-        self.assertEqual(video.settings[cv2.CAP_PROP_FRAME_WIDTH], 3264)
+        self.assertEqual(video.settings[cv2.CAP_PROP_FRAME_WIDTH], 1280)
 
     def test_missing_camera(self):
         with mock.patch("cv2.VideoCapture", return_value=FakeVideo(works=False)):
             with self.assertRaises(devices.DeviceError):
-                devices.UsbCamera(0, 3264, 2448)
+                devices.UsbCamera(0, 1280, 720)
 
     def test_recovers_after_unplugging(self):
         first = FakeVideo()
         with mock.patch("cv2.VideoCapture", side_effect=[first, FakeVideo()]):
-            camera = devices.UsbCamera(0, 3264, 2448)
+            camera = devices.UsbCamera(0, 1280, 720)
             first.works = False
             with self.assertRaises(devices.DeviceError):
                 camera.capture()
-            self.assertEqual(camera.capture().shape, (2448, 3264, 3))
+            self.assertEqual(camera.capture().shape, (720, 1280, 3))
 
 
 class GpioButtonTest(unittest.TestCase):
