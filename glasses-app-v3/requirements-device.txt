@@ -1,0 +1,6 @@
+# For "model_format: light", without PyTorch and Ultralytics.
+-r ../yolo-module-test/requirements-device.txt
+-r ../vlm-module-test/requirements.txt
+-r ../navigation-module-test/requirements.txt
+-r ../tts-module-test/requirements.txt
+gpiozero  # button; on the Pi it also needs python3-lgpio from apt
