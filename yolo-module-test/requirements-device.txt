@@ -1,0 +1,6 @@
+# For "model_format: light". The models are converted on a PC with requirements.txt.
+ncnn
+numpy
+opencv-python-headless
+pillow
+pyyaml

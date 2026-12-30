@@ -21,6 +21,12 @@ python export_models.py
 `export_models.py` converts both models to NCNN. Instead of running it on the Pi you can
 copy the two `*_ncnn_model` folders from the PC.
 
+### Small device, without PyTorch and Ultralytics
+
+Convert the models on a PC as above and copy the two `*_ncnn_model` folders into this
+folder on the device. There, only run `pip install -r requirements-device.txt` and set
+`model_format: light` in `config.yaml`.
+
 ## Run
 
 1. Put images in `input/` (jpg, png, bmp, webp, tiff; subfolders are not scanned).
@@ -38,7 +44,7 @@ Existing results for the same image are overwritten.
 | `max_objects` | Maximum entries per image, nearest first ("two people" is one entry) |
 | `confidence_threshold` | Minimum confidence, 0 to 1 |
 | `model` | YOLO weights file |
-| `model_format` | `ncnn` (Raspberry Pi 5) or `pytorch` (original models) |
+| `model_format` | `ncnn` (Raspberry Pi 5), `light` (same models, without PyTorch and Ultralytics) or `pytorch` (original models) |
 | `image_size` | Model input size (640) |
 | `depth_model` | Distance model; `""` turns distances off |
 | `depth_image_size` | Distance model input size (640) |

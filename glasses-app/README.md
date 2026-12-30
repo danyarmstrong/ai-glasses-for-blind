@@ -28,6 +28,10 @@ python ../yolo-module-test/export_models.py
 python -m piper_tts.download_voices --download-dir ../tts-module-test/voices en_US-ljspeech-medium
 ```
 
+On a small device, `pip install -r requirements-device.txt` replaces both `pip install`
+commands. It needs `model_format: light` and models converted on a PC, see
+`yolo-module-test/README.md`.
+
 The last two commands are only needed if the models and the voice are not there yet.
 
 ## Run

@@ -6,8 +6,10 @@ Usage: python detect.py [--config config.yaml]
 import argparse
 import platform
 import sys
+import time
 from pathlib import Path
 
+import numpy as np
 import yaml
 from PIL import Image, ImageOps
 
@@ -45,8 +47,8 @@ def load_config(path):
     threshold = config["confidence_threshold"]
     if type(threshold) not in (int, float) or not 0 <= threshold <= 1:
         raise ValueError("confidence_threshold must be between 0 and 1")
-    if config["model_format"] not in ("ncnn", "pytorch"):
-        raise ValueError("model_format must be ncnn or pytorch")
+    if config["model_format"] not in ("light", "ncnn", "pytorch"):
+        raise ValueError("model_format must be light, ncnn or pytorch")
     if config["wording"] not in ("short", "full"):
         raise ValueError("wording must be short or full")
     scale = config["distance_scale"]
@@ -84,6 +86,10 @@ def model_file(weights, image_size, model_format):
 
 def load_model(weights, task, image_size, config):
     """Load a model and run it once, because the first run is always slow."""
+    if config["model_format"] == "light":
+        from light import NcnnModel
+        return NcnnModel(model_file(weights, image_size, "light"), config["cpu_threads"])
+
     import torch
     from ultralytics import YOLO
     from ultralytics.nn.backends import ncnn as ncnn_backend
@@ -131,7 +137,8 @@ def object_distance(depth_map, box):
     margin_x, margin_y = (x2 - x1) / 4, (y2 - y1) / 4
     center = depth_map[int(y1 + margin_y):int(y2 - margin_y) + 1,
                        int(x1 + margin_x):int(x2 - margin_x) + 1]
-    return float(center.median())
+    # The lower of the two middle values, as in PyTorch.
+    return float(np.quantile(np.asarray(center), 0.5, method="lower"))
 
 
 def count_name(name, count, short=False):
@@ -174,11 +181,10 @@ def combine(detections, short=False):
     return [entry[1:] for entry in entries]
 
 
-def detect(model, depth_model, image, config):
-    """Return (entries, times).
+def run_ultralytics(model, depth_model, image, config):
+    """Return (objects, depth map or None, milliseconds per model that ran).
 
-    entries: up to max_objects combined entries, see combine().
-    times: milliseconds per model, None for a model that did not run.
+    Objects are (name, confidence, (x1, y1, x2, y2)) in pixels of the image.
     """
     result = model.predict(
         image,
@@ -186,30 +192,58 @@ def detect(model, depth_model, image, config):
         conf=config["confidence_threshold"],
         verbose=False,
     )[0]
-    boxes = result.boxes
+    found = [(result.names[int(box.cls)], float(box.conf), box.xyxy[0].tolist())
+             for box in result.boxes]
     # Resizing, inference and postprocessing, as measured by ultralytics.
-    times = {config["model"].stem: sum(result.speed.values())}
+    times = [sum(result.speed.values())]
 
     depth_map = None
-    if depth_model:
-        times[config["depth_model"].stem] = None
-    if depth_model and len(boxes):
-        # Distance in meters for every pixel of the original image.
+    if depth_model and found:
         depth_result = depth_model.predict(
             image, imgsz=config["depth_image_size"], verbose=False)[0]
         depth_map = depth_result.depth.data
-        times[config["depth_model"].stem] = sum(depth_result.speed.values())
+        times.append(sum(depth_result.speed.values()))
+    return found, depth_map, times
+
+
+def run_light(model, depth_model, image, config):
+    """The same as run_ultralytics, without PyTorch and Ultralytics."""
+    from light import estimate_depth, find_objects
+
+    rgb = np.asarray(image)
+    start = time.perf_counter()
+    found = find_objects(model, rgb, config["confidence_threshold"])
+    times = [(time.perf_counter() - start) * 1000]
+
+    depth_map = None
+    if depth_model and found:
+        start = time.perf_counter()
+        depth_map = estimate_depth(depth_model, rgb)
+        times.append((time.perf_counter() - start) * 1000)
+    return found, depth_map, times
+
+
+def detect(model, depth_model, image, config):
+    """Return (entries, times).
+
+    entries: up to max_objects combined entries, see combine().
+    times: milliseconds per model, None for a model that did not run.
+    """
+    run = run_light if config["model_format"] == "light" else run_ultralytics
+    found, depth_map, measured = run(model, depth_model, image, config)
+    times = {config["model"].stem: measured[0]}
+    if depth_model:
+        times[config["depth_model"].stem] = measured[1] if len(measured) > 1 else None
 
     short = config["wording"] == "short"
     detections = []
-    for box in boxes:
+    for name, confidence, box in found:
         meters = None
         if depth_map is not None:
-            meters = (object_distance(depth_map, box.xyxy[0].tolist())
-                      * config["distance_scale"])
-        detections.append((result.names[int(box.cls)],
-                           position(*box.xywhn[0][:2].tolist(), short),
-                           meters, float(box.conf)))
+            meters = object_distance(depth_map, box) * config["distance_scale"]
+        x1, y1, x2, y2 = box
+        place = position((x1 + x2) / 2 / image.width, (y1 + y2) / 2 / image.height, short)
+        detections.append((name, place, meters, confidence))
     # Limit last, so that a near object is never dropped for a distant one.
     return combine(detections, short)[:config["max_objects"]], times
 

@@ -13,6 +13,7 @@ confidence_threshold: 0.4
 model: yolo26n.pt
 
 # ncnn: fast on Raspberry Pi 5, needs "python export_models.py" once.
+# light: the same converted models without PyTorch and Ultralytics, uses less memory.
 # pytorch: the original models, for comparison on a PC.
 model_format: ncnn
 
