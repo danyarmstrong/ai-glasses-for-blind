@@ -1,0 +1,12 @@
+# Relative paths are resolved from the folder containing this file.
+# Each module keeps its own settings in its own file:
+detection_config: ../yolo-module-test/config.yaml   # short press: objects, distances, wording
+scene_config: ../vlm-module-test/config.yaml        # long press: model, prompt, length
+device_config: ../device-module-test/config.yaml    # camera, button, speaker
+speech_config: ../tts-module-test/config.yaml       # voice, speed, volume
+
+# Holding the button for this many seconds is a long press.
+long_press_seconds: 0.8
+
+# Every button press saves a picture, a text file and a speech file here.
+results_folder: results

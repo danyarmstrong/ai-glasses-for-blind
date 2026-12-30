@@ -1,0 +1,4 @@
+-r ../yolo-module-test/requirements.txt
+-r ../vlm-module-test/requirements.txt
+-r ../tts-module-test/requirements.txt
+gpiozero  # button; on the Pi it also needs python3-lgpio from apt
