@@ -1,0 +1,34 @@
+# Relative paths are resolved from the folder containing this file.
+# The same images as the YOLO test, so that the results can be compared.
+input_folder: ../yolo-module-test/input
+output_folder: output
+
+# Vision model, downloaded once with "ollama pull <name>".
+# qwen3.5:0.8b is the smaller and faster one, qwen3.5:2b takes about twice as long.
+model: qwen3.5:0.8b
+
+# Address of the Ollama server. Images are sent there: keep it on this device
+# unless you want them to leave it.
+ollama_url: http://127.0.0.1:11434
+
+# What the model is asked about every image.
+prompt: >-
+  Describe this scene for a blind person in at most two short sentences.
+  Name the most important objects and where they are.
+  Only mention what is clearly visible.
+
+# Images are scaled down so that the longest side is at most this many pixels.
+# Has the largest effect on speed. Larger helps with small objects and text.
+image_size: 384
+
+# Upper limit for the length of a description (a token is about 3/4 of a word).
+max_tokens: 80
+
+# Processor threads used by the model. Raspberry Pi 5 has 4 cores.
+cpu_threads: 4
+
+# Give up on an image after this many seconds.
+timeout: 180
+
+# How long Ollama keeps the model in memory after the last image, e.g. 10m or 1h.
+keep_alive: 10m
