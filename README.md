@@ -139,7 +139,7 @@ Every module runs on its own, so you can test or improve one part without the ot
 
 ## Licenses and credits
 
-**Copyright © 2026 web3-master. All rights reserved.** You are welcome to read the code here.
+**Copyright © 2026 Dany Armstrong. All rights reserved.** You are welcome to read the code here.
 To use, change or share it, [ask for permission](mailto:dany.armstrong90@gmail.com) first. Details and
 exceptions are in [LICENSE](LICENSE).
 
